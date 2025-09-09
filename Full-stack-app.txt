@@ -1,0 +1,10 @@
+ https://github.com/prepare-sh/devops-project-bookstore
+1. Create separate docker images for UI and API and push to dockerhub
+2. Create deployment and service YAML for UI and API
+3. Create an INGRESS CONTROLLER using nginx and add TLS certificates.
+4. Using HELM to create yaml templates. Instead of managing many separate yaml files, Helm allows us to package everything into a single chart. It is ideal for managing multiple environments, dynamic configs or microservices.
+
+"helm create mychart"
+
+5. Creta kubeconfig secret and Create CI/CD using GitHub actions
+6. Configure Prometheus, Grafana and loki for observability
