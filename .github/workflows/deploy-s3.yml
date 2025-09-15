@@ -1,0 +1,44 @@
+
+name: S3 Bucket Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Configure AWS credentials via OIDC
+      uses: aws-actions/configure-aws-credentials@v2
+      with:
+        role-to-assume: arn:aws:iam::<YOUR_AWS_ACCOUNT_ID>:role/<YOUR_OIDC_ROLE_NAME>
+        aws-region: us-east-1
+
+    - name: Create S3 bucket
+      run: |
+        export BUCKET_NAME="my-sample-bucket-$GITHUB_RUN_ID"
+        aws s3api create-bucket           --bucket $BUCKET_NAME           --region us-east-1
+
+        echo $BUCKET_NAME > bucket-name.txt
+        echo "Bucket created: $BUCKET_NAME"
+
+    - name: Upload sample data
+      run: |
+        BUCKET_NAME=$(cat bucket-name.txt)
+        aws s3 cp data/sample-data.txt s3://$BUCKET_NAME/sample-data.txt
+
+    - name: Retrieve sample data
+      run: |
+        BUCKET_NAME=$(cat bucket-name.txt)
+        aws s3 cp s3://$BUCKET_NAME/sample-data.txt retrieved-sample-data.txt
+        cat retrieved-sample-data.txt
