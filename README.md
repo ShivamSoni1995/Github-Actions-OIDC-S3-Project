@@ -33,7 +33,7 @@ Before using this project, make sure to:
    - Audience: `sts.amazonaws.com`
 
 2. Create an **IAM Role** in AWS with:
-   - Trust relationship configured for your GitHub repo and branch.
+   - Create an IAM Role with web identity, add Github username, repo and branch.
    - Inline policy granting these permissions:
      ```json
      {
@@ -59,15 +59,16 @@ Before using this project, make sure to:
 
 ---
 
+
 ## 🏗️ Repository Structure
 
-s3-oidc-project/
-├── .github/
-│ └── workflows/
-│ └── deploy-s3.yml # GitHub Actions workflow
-├── data/
-│ └── sample-data.txt # Sample file to upload to S3
-├── README.md # This file
+- `.github/`
+  - `workflows/`
+    - `deploy-s3.yml` &nbsp;&nbsp;# GitHub Actions workflow
+- `data/`
+  - `sample-data.txt` &nbsp;&nbsp;# Sample file to upload to S3
+- `README.md` &nbsp;&nbsp;# This file
+
 
 
 ---
