@@ -1,2 +1,0 @@
-json.loads() parses a string and returns a python dictionary
-json.dumps() parses python objects into json strings
